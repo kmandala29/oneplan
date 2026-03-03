@@ -1,0 +1,43 @@
+oneplan:
+  base_url: "https://your-tenant.oneplan.ai"
+  api_key: "${ONEPLAN_API_KEY}"         # set as env var or Databricks secret
+  page_size: 500
+  max_retries: 3
+  retry_backoff_seconds: 2
+
+databricks:
+  catalog: "main"
+  bronze_schema: "oneplan_bronze"
+  silver_schema: "oneplan_silver"
+  gold_schema:   "oneplan_gold"
+  checkpoint_path: "/Volumes/main/oneplan_bronze/checkpoints"
+
+tables:
+  - name: Plans
+    primary_key: PlanId
+    odata_path: /odata/Plans
+  - name: Tasks
+    primary_key: TaskId
+    odata_path: /odata/Tasks
+  - name: Resources
+    primary_key: ResourceId
+    odata_path: /odata/Resources
+  - name: ResourceBookings
+    primary_key: BookingId
+    odata_path: /odata/ResourceBookings
+  - name: Financials
+    primary_key: FinancialId
+    odata_path: /odata/Financials
+  - name: Programs
+    primary_key: ProgramId
+    odata_path: /odata/Programs
+  - name: Portfolios
+    primary_key: PortfolioId
+    odata_path: /odata/Portfolios
+  - name: SecurityGroups
+    primary_key: GroupId
+    odata_path: /odata/SecurityGroups
+
+logging:
+  level: INFO
+  format: "%(asctime)s [%(levelname)s] %(name)s — %(message)s"
